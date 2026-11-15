@@ -1,0 +1,32 @@
+# Single source of truth. Nothing about a run should be hardcoded in Python.
+# A reviewer must be able to reproduce any number from this file + the logs.
+
+run:
+  name: "baseline_nq_v1"        # goes into the run log filename
+  seed: 42
+
+paths:
+  corpus: "data/corpus/wiki_sample.jsonl"     # {"id","title","text"} per line
+  questions: "data/questions.jsonl"           # {"qid","question","gold_answers":[...]}
+  index_dir: "data/index"                      # FAISS index + chunk store land here
+  runs_dir: "runs"                             # every run writes here, never overwritten
+
+retrieval:
+  chunk_size: 512          # characters; simple + deterministic for week 1
+  chunk_overlap: 64
+  embed_model: "sentence-transformers/all-MiniLM-L6-v2"
+  top_k: 5
+  hybrid: true             # BM25 + dense; set false for dense-only
+  bm25_weight: 0.4         # weight on BM25 in the hybrid score (dense gets 1 - this)
+  rerank: false            # cross-encoder rerank — WEEK 1 SEAM, leave off for now
+
+generation:
+  provider: "gemini"
+  model: "gemini-3.5-flash-lite"
+  temperature: 0.0
+  max_tokens: 400
+
+# Judge models are WEEK 2 (graders). Listed so the shape is fixed now.
+judges:
+  - {provider: "gemini", model: "gemini-3.5-flash-lite"}
+  # - {provider: "bedrock", model: "meta.llama3-..."}   # zero-marginal-cost open weight

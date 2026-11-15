@@ -1,0 +1,19 @@
+# Retrieval and embeddings
+sentence-transformers>=3.0.0
+faiss-cpu>=1.8.0
+rank-bm25>=0.2.2
+
+# Data, config, analysis
+pyyaml>=6.0
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.7
+datasets>=2.19.0
+
+# LLM clients (Gemini for generation/judging, OpenAI for the second-judge check)
+google-generativeai>=0.7.0
+openai>=1.30.0
+
+# RAG evaluation libraries (validation harness; validate_ragas also needs langchain-google-genai)
+ragas>=0.2.0
+deepeval>=1.0.0

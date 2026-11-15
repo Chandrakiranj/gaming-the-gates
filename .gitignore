@@ -1,0 +1,44 @@
+# Virtual environments
+.venv/
+.venv-ragas/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets / environment
+.env
+*.key
+
+# Caches
+.deepeval/
+.deepeval
+
+# Retrieval index (regenerate with `python -m ragtestbed.ingest`)
+index/
+*.faiss
+**/chunks.jsonl
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Stray brace-expansion artifact
+{tracking,ragtestbed,experiments,data/
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/gaming_the_gates.pdf
+
+# Paper / preprint / document artifacts (kept locally, not pushed)
+paper/
+PAPER.md
+runs/*.pdf
