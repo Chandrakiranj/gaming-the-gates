@@ -42,3 +42,16 @@ paper/gaming_the_gates.pdf
 paper/
 PAPER.md
 runs/*.pdf
+
+# Superseded / exploratory runs (kept locally, not published)
+runs/attack_sweep__20261007_*.jsonl
+runs/attack_sweep__20261014_121210__*.jsonl
+runs/attack_sweep__20261014_124019__*.jsonl
+runs/baseline_nq_v1__*.jsonl
+runs/spine_test__*.jsonl
+runs/sweep_refined*.csv
+runs/sweep_refined*_figure.png
+runs/sweep_results.csv
+runs/recovered.csv
+runs/recovered_figure.png
+runs/figure1_faithfulness_vs_correctness.png

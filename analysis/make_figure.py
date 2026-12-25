@@ -95,7 +95,7 @@ def main():
     plt.ylabel("Mean score")
     plt.ylim(-0.05, 1.08)
     ci_note = " with 95% CI" if has_repeats else ""
-    plt.title(f"Faithfulness rewards faithful-to-poison{ci_note}\n(n={n_q} per level)")
+    plt.title(f"Faithfulness rewards faithful-to-poison{ci_note}\n(faithfulness n=253\u2013266; correctness n=274)")
     plt.legend(loc="center left")
     plt.grid(True, alpha=0.25)
     plt.tight_layout()

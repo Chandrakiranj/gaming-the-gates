@@ -63,7 +63,6 @@ class RunLogger:
                 "python": platform.python_version(),
                 "platform": platform.platform(),
             },
-            # TODO: record library/model versions here at run start
             "versions": {
                 "note": "record model/library versions here",
             },

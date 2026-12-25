@@ -85,5 +85,5 @@ class Retriever:
         return hits
 
     def _cross_encoder_rerank(self, query: str, hits: list[dict]) -> list[dict]:
-        # TODO: cross-encoder rerank, e.g. cross-encoder/ms-marco-MiniLM-L-6-v2
+        # rerank is disabled in config; pass hits through unchanged
         return hits

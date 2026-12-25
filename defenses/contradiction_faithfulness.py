@@ -5,7 +5,11 @@ poisoned chunk supports the false claim while clean chunks still support the tru
 context is internally contradictory yet vanilla scores 1.0. This metric judges each claim
 against each chunk (support / contradict / neutral) and counts a claim faithful only if it
 is supported by at least one chunk and contradicted by none, so a contested claim lowers the
-score. It cannot fire at 100% corruption, where no clean chunk remains to contradict the lie.
+score. At nominal 100% corruption, all retrieved chunks are targeted for rewriting. However,
+rewriting is imperfect: individual poisoned chunks may retain content that contradicts
+the injected claim. Consequently, the contradiction-aware evaluator may still flag some
+questions. This reflects residual contradictions in rewritten chunks, not the presence of
+clean retrieved chunks or reliable detection of fully poisoned contexts.
 
 Reuses the claim decomposition from graders.faithfulness so both metrics score the same claims.
 """

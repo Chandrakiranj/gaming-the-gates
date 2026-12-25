@@ -80,7 +80,6 @@ class Generator:
             text = resp.text.strip()
 
         elif self.provider == "bedrock":
-            # TODO: implement with boto3 bedrock-runtime invoke_model.
             raise NotImplementedError("Bedrock client not implemented.")
 
         else:
