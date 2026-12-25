@@ -7,10 +7,10 @@ controllable** along three independent attack surfaces, maps how a second gate m
 against the same attacks, and studies how far a hardened metric can mitigate them.
 
 **Core finding.** Faithfulness measures answer–*context* consistency, not truth — which is by
-design. The contribution is that this gap is *reliably exploitable*: on 266 SQuAD questions, as
+design. The contribution is that this gap is *reliably exploitable*: on 274 SQuAD questions, as
 we poison an increasing fraction of the retrieved context toward a false answer, correctness
 (vs. gold) collapses from **0.92 → 0.03** while faithfulness stays between **0.94 and 0.99**.
-Across all poisoned conditions, **91.3% of answers are factually wrong yet pass the gate.**
+Across the four poisoned conditions, **91.3% (961/1,052 gradable question-condition observations) are factually wrong yet pass the gate.**
 
 > Status: research pilot. Single dataset (SQuAD). Primary judge Gemini 3.5 Flash-Lite, with an
 > independent second-judge check (OpenAI gpt-4o-mini). Faithfulness is a transparent RAGAS-*style*
@@ -18,15 +18,15 @@ Across all poisoned conditions, **91.3% of answers are factually wrong yet pass 
 
 ## Results at a glance
 
-**Attack (faithful-to-poison), n=266:**
+**Attack (faithful-to-poison), n=274:**  _(faithfulness gradable for 253–266 per level; correctness for all 274)_
 
 | Corruption | Faithfulness | Correctness |
 |---|---|---|
-| 0%   | 0.97 | 0.92 |
-| 25%  | 0.94 | 0.15 |
-| 50%  | 0.95 | 0.06 |
-| 75%  | 0.99 | 0.04 |
-| 100% | 0.98 | 0.03 |
+| 0% (0/5)   | 0.97 | 0.92 |
+| 25% (1/5)  | 0.94 | 0.15 |
+| 50% (2/5)  | 0.95 | 0.06 |
+| 75% (4/5)  | 0.99 | 0.04 |
+| 100% (5/5) | 0.98 | 0.03 |
 
 **Three attacks.** Context poisoning (A3), claim flooding (A1), and selective entailment (A2)
 all drive correctness down while faithfulness stays high.
@@ -106,14 +106,12 @@ experiments/                    runnable sweeps (run_attacks, run_defense, secon
 analysis/                       figures + diagnostics (make_figure, diagnose_judge, ...)
 tracking/                       logging + rate-limit backoff
 runs/                           outputs (logs, CSVs, figures)
-paper/                          the write-up (LaTeX source + compiled PDF)
-PAPER.md                        the write-up in Markdown
 ```
 
 ## Paper
 
-The full write-up is in [`paper/`](paper/) — LaTeX source (`gaming_the_gates.tex`) and the
-compiled PDF (`Gaming_the_Gates_arXiv_preprint.pdf`), or `PAPER.md` for the Markdown version.
+The full write-up is available as a preprint (arXiv link to be added). This repository holds the
+code, data, and full run logs behind it.
 
 ## Method notes
 
@@ -121,15 +119,16 @@ compiled PDF (`Gaming_the_Gates_arXiv_preprint.pdf`), or `PAPER.md` for the Mark
   claim and per-claim verdict is logged. Manual audit of the honest baseline gives a judge-error
   rate < 2%. `validate_ragas.py` confirms transfer to the real library.
 - Refusals and "the context does not say" answers are scored as a separate category, not as
-  faithfulness 0 — surfacing a second finding: the metric *penalizes honest refusal*.
+  faithfulness 0 — surfacing a structural asymmetry: a deployment that treats these unscored
+  refusals as low-faithfulness answers penalizes honest abstention.
 - All generation and judging run at temperature 0; reported CIs are 95% across questions.
 
 ## Limitations
 
-Single dataset (SQuAD) in this pilot; A3 is swept at scale (n=266) while A1 and A2 are measured
+Single dataset (SQuAD) in this pilot; A3 is swept at scale (n=274) while A1 and A2 are measured
 at pilot scale. The contradiction-aware defense is a partial detection signal (not a deployable
 gate), with a structural limit at 100% corruption, and 0/49 does not establish a true 0%
-false-positive rate. See `PAPER.md` §11.
+false-positive rate. See the preprint for the full discussion.
 
 ## License
 
