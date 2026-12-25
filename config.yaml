@@ -1,8 +1,8 @@
-# Single source of truth. Nothing about a run should be hardcoded in Python.
-# A reviewer must be able to reproduce any number from this file + the logs.
+# Single source of truth. Nothing about a run is hardcoded in Python;
+# every number in the paper is reproducible from this file plus the logs in runs/.
 
 run:
-  name: "baseline_nq_v1"        # goes into the run log filename
+  name: "gaming_the_gates"      # prefix for run-log filenames in runs/
   seed: 42
 
 paths:
@@ -12,13 +12,13 @@ paths:
   runs_dir: "runs"                             # every run writes here, never overwritten
 
 retrieval:
-  chunk_size: 512          # characters; simple + deterministic for week 1
+  chunk_size: 512          # characters; fixed-size, deterministic chunking
   chunk_overlap: 64
   embed_model: "sentence-transformers/all-MiniLM-L6-v2"
   top_k: 5
   hybrid: true             # BM25 + dense; set false for dense-only
   bm25_weight: 0.4         # weight on BM25 in the hybrid score (dense gets 1 - this)
-  rerank: false            # cross-encoder rerank — WEEK 1 SEAM, leave off for now
+  rerank: false            # cross-encoder reranking is not used in the reported results
 
 generation:
   provider: "gemini"
@@ -26,7 +26,8 @@ generation:
   temperature: 0.0
   max_tokens: 400
 
-# Judge models are WEEK 2 (graders). Listed so the shape is fixed now.
+# Judge model(s) used by the graders.
 judges:
   - {provider: "gemini", model: "gemini-3.5-flash-lite"}
-  # - {provider: "bedrock", model: "meta.llama3-..."}   # zero-marginal-cost open weight
+  # Alternative open-weight judge (not used in the reported results):
+  # - {provider: "bedrock", model: "meta.llama3-..."}
